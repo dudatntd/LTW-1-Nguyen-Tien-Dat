@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý sinh viên</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📚 QUẢN LÝ SINH VIÊN</h2>
+
+    <div class="top-bar">
+        <!-- TÌM KIẾM – KHÔNG ĐỔI -->
+        <form method="get" action="/students">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm theo tên">
+            <button type="submit">🔍 Tìm</button>
+        </form>
+
+        <!-- THÊM – KHÔNG ĐỔI -->
+        <a href="/students/add" class="add-btn">➕ Thêm sinh viên</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Tuổi</th>
+            <th>Email</th>
+            <th>Hành động</th>
+        </tr>
+
+        <tr th:each="sv : ${students}">
+            <td th:text="${sv.id}"></td>
+            <td th:text="${sv.name}"></td>
+            <td th:text="${sv.age}"></td>
+            <td th:text="${sv.email}"></td>
+            <td>
+                <a th:href="@{/students/edit/{id}(id=${sv.id})}" class="edit">✏️ Sửa</a>
+                |
+                <a th:href="@{/students/delete/{id}(id=${sv.id})}"
+                   class="delete"
+                   onclick="return confirm('Xóa sinh viên này?')">🗑 Xóa</a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
